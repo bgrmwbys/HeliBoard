@@ -114,6 +114,9 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
 
         val allFunctionalKeys = LayoutParser.parseLayout(LayoutType.FUNCTIONAL, params, context)
         adjustBottomFunctionalRowAndBaseKeys(allFunctionalKeys, baseKeys)
+        // Samsung-style Hebrew: delete ends the top letter row. Done after popups are assigned, so delete gets none.
+        if (element.isAlphabet && params.mId.subtype.mainLayoutName == "hebrew")
+            moveDeleteToRow(allFunctionalKeys, baseKeys[if (params.mId.numberRowEnabled) 1 else 0])
 
         if (allFunctionalKeys.none { it.singleOrNull()?.isKeyPlaceholder() == true })
             // add a placeholder so splitAt does what we really want
@@ -149,6 +152,15 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             }
         }
         return setReasonableWidths(baseKeyParams, functionalKeys)
+    }
+
+    private fun moveDeleteToRow(functionalKeys: MutableList<MutableList<KeyData>>, row: MutableList<KeyData>) {
+        functionalKeys.forEach { functionalRow ->
+            val delete = functionalRow.firstOrNull { it.label == KeyLabel.DELETE } ?: return@forEach
+            functionalRow.remove(delete)
+            row.add(delete)
+            return
+        }
     }
 
     /** interprets key width -1, adjusts row size to nicely fit on screen, adds spacers if necessary */
