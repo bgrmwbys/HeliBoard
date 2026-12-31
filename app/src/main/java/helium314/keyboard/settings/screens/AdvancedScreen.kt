@@ -86,6 +86,7 @@ fun AdvancedSettingsScreen(
         if (BuildConfig.DEBUG || prefs.getBoolean(DebugSettings.PREF_SHOW_DEBUG_SETTINGS, Defaults.PREF_SHOW_DEBUG_SETTINGS))
             SettingsWithoutKey.DEBUG_SETTINGS else null,
         Settings.PREF_CLEAN_PASTED_LINKS,
+        Settings.PREF_INLINE_CALCULATOR,
         R.string.settings_category_experimental,
         Settings.PREF_EMOJI_MAX_SDK,
         Settings.PREF_URL_DETECTION,
@@ -279,6 +280,9 @@ fun createAdvancedSettings(context: Context) = listOf(
     },
     Setting(context, Settings.PREF_CLEAN_PASTED_LINKS, R.string.clean_pasted_links_title, R.string.clean_pasted_links_summary) {
         SwitchPreference(it, Defaults.PREF_CLEAN_PASTED_LINKS)
+    },
+    Setting(context, Settings.PREF_INLINE_CALCULATOR, R.string.inline_calculator_title, R.string.inline_calculator_summary) {
+        SwitchPreference(it, Defaults.PREF_INLINE_CALCULATOR)
     },
     Setting(context, Settings.PREF_URL_DETECTION, R.string.url_detection_title, R.string.url_detection_summary) {
         SwitchPreference(it, Defaults.PREF_URL_DETECTION)

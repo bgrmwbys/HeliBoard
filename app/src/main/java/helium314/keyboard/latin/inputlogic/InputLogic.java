@@ -61,6 +61,7 @@ import helium314.keyboard.latin.suggestions.Suggest.OnGetSuggestedWordsCallback;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo;
 import helium314.keyboard.latin.suggestions.SuggestionStripViewAccessor;
+import helium314.keyboard.latin.utils.InlineCalculator;
 import helium314.keyboard.latin.utils.LinkCleaner;
 import helium314.keyboard.latin.utils.AsyncResultHolder;
 import helium314.keyboard.latin.utils.GestureDataGatheringKt;
@@ -932,7 +933,17 @@ public final class InputLogic {
             }
         } else {
             handleNonSpecialCharacterEvent(event, inputTransaction, handler);
+            if (event.getCodePoint() == '=')
+                insertCalculatorResult(inputTransaction.getSettingsValues());
         }
+    }
+
+    private void insertCalculatorResult(final SettingsValues settingsValues) {
+        if (!settingsValues.mInlineCalculator || settingsValues.mInputAttributes.mIsPasswordField) return;
+        final CharSequence textBeforeCursor = mConnection.getTextBeforeCursor(64, 0);
+        if (textBeforeCursor == null) return;
+        final String result = InlineCalculator.resultFor(textBeforeCursor);
+        if (result != null) mConnection.commitText(result + " ", 1);
     }
 
     /**
