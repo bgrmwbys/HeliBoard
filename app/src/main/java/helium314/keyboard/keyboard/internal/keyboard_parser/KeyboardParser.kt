@@ -159,6 +159,8 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             val delete = functionalRow.firstOrNull { it.label == KeyLabel.DELETE } ?: return@forEach
             functionalRow.remove(delete)
             row.add(delete)
+            // the row is two letters short, start it half a key in like Samsung does
+            row.add(0, TextKeyData(type = KeyType.PLACEHOLDER, width = 0.05f))
             return
         }
     }
