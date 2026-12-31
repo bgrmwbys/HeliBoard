@@ -230,6 +230,11 @@ object SubtypeSettings {
         } else {
             systemSubtypes.addAll(subtypes)
         }
+        // Hebrew is always enabled by default, whatever the system languages are
+        val hebrew = Locale("he").language // "iw" on older Java versions
+        if (systemSubtypes.none { it.locale().language == hebrew })
+            resourceSubtypesByLocale.entries.firstOrNull { it.key.language == hebrew }
+                ?.let { systemSubtypes.add(it.value.first()) }
         return systemSubtypes
     }
 
