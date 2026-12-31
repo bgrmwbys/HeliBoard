@@ -17,6 +17,7 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.BackgroundColorSpan;
 import android.text.style.SuggestionSpan;
+import android.widget.Toast;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.inputmethod.CorrectionInfo;
@@ -61,6 +62,9 @@ import helium314.keyboard.latin.suggestions.Suggest.OnGetSuggestedWordsCallback;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo;
 import helium314.keyboard.latin.suggestions.SuggestionStripViewAccessor;
+import helium314.keyboard.latin.R;
+import helium314.keyboard.latin.utils.Converter;
+import helium314.keyboard.latin.utils.CurrencyRates;
 import helium314.keyboard.latin.utils.InlineCalculator;
 import helium314.keyboard.latin.utils.LinkCleaner;
 import helium314.keyboard.latin.utils.AsyncResultHolder;
@@ -934,16 +938,32 @@ public final class InputLogic {
         } else {
             handleNonSpecialCharacterEvent(event, inputTransaction, handler);
             if (event.getCodePoint() == '=')
-                insertCalculatorResult(inputTransaction.getSettingsValues());
+                insertResultAfterEquals(inputTransaction.getSettingsValues());
         }
     }
 
-    private void insertCalculatorResult(final SettingsValues settingsValues) {
-        if (!settingsValues.mInlineCalculator || settingsValues.mInputAttributes.mIsPasswordField) return;
+    private void insertResultAfterEquals(final SettingsValues settingsValues) {
+        if (settingsValues.mInputAttributes.mIsPasswordField) return;
         final CharSequence textBeforeCursor = mConnection.getTextBeforeCursor(64, 0);
         if (textBeforeCursor == null) return;
-        final String result = InlineCalculator.resultFor(textBeforeCursor);
-        if (result != null) mConnection.commitText(result + " ", 1);
+        String result = settingsValues.mInlineCalculator ? InlineCalculator.resultFor(textBeforeCursor) : null;
+        if (result == null && (settingsValues.mUnitConversion || settingsValues.mCurrencyConversion)) {
+            final Converter.Result conversion = Converter.resultFor(textBeforeCursor,
+                    settingsValues.mUnitConversion, settingsValues.mCurrencyConversion,
+                    settingsValues.mCurrencyConversion ? CurrencyRates.get(mLatinIME) : null);
+            if (conversion instanceof Converter.Result.Converted converted) {
+                result = converted.getText();
+            } else if (conversion != null) {
+                CurrencyRates.refreshIfOld(mLatinIME);
+                Toast.makeText(mLatinIME, R.string.currency_rates_loading, Toast.LENGTH_SHORT).show();
+            }
+        }
+        if (result == null) return;
+        if (mWordComposer.isComposingWord()) { // don't replace the word being composed
+            mConnection.finishComposingText();
+            resetComposingState(true);
+        }
+        mConnection.commitText(result + " ", 1);
     }
 
     /**

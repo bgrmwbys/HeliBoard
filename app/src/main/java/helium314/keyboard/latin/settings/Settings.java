@@ -180,6 +180,8 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
     public static final String PREF_ENABLED_SUBTYPES = "enabled_subtypes";
     public static final String PREF_SELECTED_SUBTYPE = "selected_subtype";
     public static final String PREF_URL_DETECTION = "url_detection";
+    public static final String PREF_CURRENCY_CONVERSION = "currency_conversion";
+    public static final String PREF_UNIT_CONVERSION = "unit_conversion";
     public static final String PREF_INLINE_CALCULATOR = "inline_calculator";
     public static final String PREF_CLEAN_PASTED_LINKS = "clean_pasted_links";
     public static final String PREF_DONT_SHOW_MISSING_DICTIONARY_DIALOG = "dont_show_missing_dict_dialog";

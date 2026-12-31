@@ -127,6 +127,8 @@ public class SettingsValues {
     public final float mKeyboardHeightScale;
     public final float mBottomRowScale;
     public final boolean mUrlDetectionEnabled;
+    public final boolean mCurrencyConversion;
+    public final boolean mUnitConversion;
     public final boolean mInlineCalculator;
     public final boolean mCleanPastedLinks;
     public final float mBottomPaddingScale;
@@ -223,6 +225,8 @@ public class SettingsValues {
                 && inputAttributes.mIsGeneralTextInput;
         mBlockPotentiallyOffensive = prefs.getBoolean(Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE, Defaults.PREF_BLOCK_POTENTIALLY_OFFENSIVE);
         mUrlDetectionEnabled = prefs.getBoolean(Settings.PREF_URL_DETECTION, Defaults.PREF_URL_DETECTION);
+        mCurrencyConversion = prefs.getBoolean(Settings.PREF_CURRENCY_CONVERSION, Defaults.PREF_CURRENCY_CONVERSION);
+        mUnitConversion = prefs.getBoolean(Settings.PREF_UNIT_CONVERSION, Defaults.PREF_UNIT_CONVERSION);
         mInlineCalculator = prefs.getBoolean(Settings.PREF_INLINE_CALCULATOR, Defaults.PREF_INLINE_CALCULATOR);
         mCleanPastedLinks = prefs.getBoolean(Settings.PREF_CLEAN_PASTED_LINKS, Defaults.PREF_CLEAN_PASTED_LINKS);
         mAutoCorrectionEnabledPerUserSettings = prefs.getBoolean(Settings.PREF_AUTO_CORRECTION, Defaults.PREF_AUTO_CORRECTION);

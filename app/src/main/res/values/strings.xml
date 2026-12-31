@@ -294,6 +294,11 @@
     <string name="clean_pasted_links_summary">Remove tracking parameters from links when pasting from the keyboard</string>
     <string name="inline_calculator_title">Inline calculator</string>
     <string name="inline_calculator_summary">Type = after a sum such as 12*3 to insert the result</string>
+    <string name="unit_conversion_title">Unit conversion</string>
+    <string name="unit_conversion_summary">Type = after an amount such as 5km to insert the converted value. Also: 5km to ft=</string>
+    <string name="currency_conversion_title">Currency conversion</string>
+    <string name="currency_conversion_summary">Type = after an amount such as $20 or 100 ils. Downloads exchange rates from frankfurter.dev once a day; nothing you type is sent</string>
+    <string name="currency_rates_loading">Getting exchange rates, try = again</string>
     <string name="url_detection_title">URL detection</string>
     <!-- Description for "url_detection_title" option. -->
     <string name="url_detection_summary">Try to detect URLs and similar as a single word</string>

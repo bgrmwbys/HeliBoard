@@ -721,6 +721,17 @@ class InputLogicTest {
         assertEquals(5, cursor)
     }
 
+    @Test fun insertsResultAfterEquals() {
+        for ((typed, result) in listOf("12*3=" to "36 ", "5km=" to "3.11 mi ", "20c=" to "68 °F ")) {
+            reset()
+            typed.dropLast(1).forEach { input(it.code) }
+            latinIME.onEvent(Event.createEventForCodePointFromUnknownSource('='.code))
+            handleMessages()
+            assertEquals(typed + result, textBeforeCursor)
+            assertEquals(textBeforeCursor, getTextFromConnection())
+        }
+    }
+
     // ------- helper functions ---------
 
     // should be called before every test, so the same state is guaranteed

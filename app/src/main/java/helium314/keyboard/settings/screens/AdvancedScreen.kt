@@ -87,6 +87,8 @@ fun AdvancedSettingsScreen(
             SettingsWithoutKey.DEBUG_SETTINGS else null,
         Settings.PREF_CLEAN_PASTED_LINKS,
         Settings.PREF_INLINE_CALCULATOR,
+        Settings.PREF_UNIT_CONVERSION,
+        Settings.PREF_CURRENCY_CONVERSION,
         R.string.settings_category_experimental,
         Settings.PREF_EMOJI_MAX_SDK,
         Settings.PREF_URL_DETECTION,
@@ -283,6 +285,12 @@ fun createAdvancedSettings(context: Context) = listOf(
     },
     Setting(context, Settings.PREF_INLINE_CALCULATOR, R.string.inline_calculator_title, R.string.inline_calculator_summary) {
         SwitchPreference(it, Defaults.PREF_INLINE_CALCULATOR)
+    },
+    Setting(context, Settings.PREF_UNIT_CONVERSION, R.string.unit_conversion_title, R.string.unit_conversion_summary) {
+        SwitchPreference(it, Defaults.PREF_UNIT_CONVERSION)
+    },
+    Setting(context, Settings.PREF_CURRENCY_CONVERSION, R.string.currency_conversion_title, R.string.currency_conversion_summary) {
+        SwitchPreference(it, Defaults.PREF_CURRENCY_CONVERSION)
     },
     Setting(context, Settings.PREF_URL_DETECTION, R.string.url_detection_title, R.string.url_detection_summary) {
         SwitchPreference(it, Defaults.PREF_URL_DETECTION)
