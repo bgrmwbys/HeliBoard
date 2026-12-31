@@ -48,7 +48,9 @@ jobs:
           ./gradlew assembleDebug
           mkdir -p dist && cp app/build/outputs/apk/debug/*.apk dist/
 
-      - uses: actions/upload-artifact@v4
+      # archive: false gives a plain .apk download instead of a zip
+      - uses: actions/upload-artifact@v7
         with:
-          name: HeliBoard
           path: dist/*.apk
+          archive: false
+          if-no-files-found: error
