@@ -31,6 +31,7 @@ import helium314.keyboard.latin.databinding.ClipboardSuggestionBinding
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.InputTypeUtils
+import helium314.keyboard.latin.utils.LinkCleaner
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ToolbarKey
 import helium314.keyboard.latin.utils.prefs
@@ -213,7 +214,8 @@ class ClipboardHistoryManager(
         }
         val onClickListener = View.OnClickListener {
             dontShowCurrentSuggestion = true
-            if (hasText) latinIME.onTextInput(content.toString())
+            if (hasText) latinIME.onTextInput(
+                if (latinIME.mSettings.current.mCleanPastedLinks) LinkCleaner.clean(content.toString()) else content.toString())
             else latinIME.onEvent(Event.createSoftwareKeypressEvent(KeyCode.CLIPBOARD_PASTE, 0,
                 Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false))
             AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(KeyCode.NOT_SPECIFIED, it, HapticEvent.KEY_PRESS)

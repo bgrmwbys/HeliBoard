@@ -290,6 +290,8 @@
     <!-- Option for showing letters defined in any locale -->
     <string name="show_popup_keys_all">Add all available variants</string>
     <!-- Preferences item for enabling URL detection -->
+    <string name="clean_pasted_links_title">Clean pasted links</string>
+    <string name="clean_pasted_links_summary">Remove tracking parameters from links when pasting from the keyboard</string>
     <string name="url_detection_title">URL detection</string>
     <!-- Description for "url_detection_title" option. -->
     <string name="url_detection_summary">Try to detect URLs and similar as a single word</string>

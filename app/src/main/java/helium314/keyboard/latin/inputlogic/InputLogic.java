@@ -61,6 +61,7 @@ import helium314.keyboard.latin.suggestions.Suggest.OnGetSuggestedWordsCallback;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo;
 import helium314.keyboard.latin.suggestions.SuggestionStripViewAccessor;
+import helium314.keyboard.latin.utils.LinkCleaner;
 import helium314.keyboard.latin.utils.AsyncResultHolder;
 import helium314.keyboard.latin.utils.GestureDataGatheringKt;
 import helium314.keyboard.latin.utils.InputTypeUtils;
@@ -2626,7 +2627,7 @@ public final class InputLogic {
         // and use KeyEvent.KEYCODE_PASTE otherwise except for apps that are known to ignore it
         String primaryClip = mLatinIME.getClipboardHistoryManager().getPrimaryClipIfText();
         if (primaryClip != null) {
-            mConnection.commitText(primaryClip, 1);
+            mConnection.commitText(Settings.getValues().mCleanPastedLinks ? LinkCleaner.clean(primaryClip) : primaryClip, 1);
             return;
         }
         Log.d(TAG, "pasting non-text content");
